@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard ຍອດຂາຍ ຜັດໄທກຸ້ງ ແຖມ ນ້ຳກະຈຽບ — Friendship Mall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Lao:wght@500;600;700&family=Noto+Sans+Lao:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1e150f;
+    --bg-panel:#2a1d15;
+    --bg-panel-2:#332417;
+    --crust:#e3a23c;
+    --crust-dim:#8a672a;
+    --clay:#c1502e;
+    --clay-dim:#5c2b1c;
+    --sugar:#f5e9d8;
+    --sugar-dim:#b8a48f;
+    --olive:#7fa662;
+    --line:#42301f;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, #2c1f16 0%, transparent 55%),
+      radial-gradient(ellipse at bottom right, #241a12 0%, transparent 60%),
+      var(--bg);
+    color:var(--sugar);
+    font-family:'Noto Sans Lao','Noto Sans',sans-serif;
+    line-height:1.55;
+    padding:0 0 64px 0;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:36px 20px 0;}
+
+  /* ---------- header ---------- */
+  header{padding-bottom:22px;border-bottom:1px dashed var(--line);margin-bottom:28px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;
+    color:var(--crust);background:rgba(227,162,60,.1);border:1px solid var(--crust-dim);
+    padding:5px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  h1{
+    font-family:'Noto Serif Lao',serif;font-weight:700;
+    font-size:clamp(26px,4vw,38px);margin:0 0 10px;color:var(--sugar);
+  }
+  .meta-line{color:var(--sugar-dim);font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 14px;}
+  .meta-line b{color:var(--crust);font-weight:600;}
+  .date-range{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--sugar-dim);
+    margin-top:10px;
+  }
+
+  /* ---------- receipt card (signature element) ---------- */
+  .receipt{
+    position:relative;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px 28px 22px;
+    margin-bottom:28px;
+    font-family:'JetBrains Mono',monospace;
+    box-shadow:0 18px 40px -20px rgba(0,0,0,.6);
+  }
+  .receipt::before, .receipt::after{
+    content:"";position:absolute;left:0;right:0;height:10px;
+    background-image: radial-gradient(circle at 8px 0, transparent 7px, var(--bg) 7.5px);
+    background-size:16px 10px; background-repeat:repeat-x;
+  }
+  .receipt::before{top:-9px;}
+  .receipt::after{bottom:-9px;transform:rotate(180deg);}
+  .receipt-title{
+    font-family:'Noto Serif Lao',serif;font-size:19px;font-weight:600;color:var(--sugar);
+    margin:0 0 14px;
+  }
+  .receipt-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px;color:var(--sugar-dim);border-bottom:1px dotted var(--line);}
+  .receipt-row:last-of-type{border-bottom:none;}
+  .receipt-row span:last-child{color:var(--sugar);}
+  .receipt-total{
+    display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;
+    border-top:1px dashed var(--line);font-size:16px;
+  }
+  .receipt-total b{color:var(--crust);font-size:20px;}
+  .receipt-flag{
+    margin-top:16px;padding:10px 14px;background:rgba(193,80,46,.12);
+    border:1px solid var(--clay-dim);border-radius:8px;font-size:13px;color:var(--sugar-dim);
+  }
+
+  /* ---------- goal ---------- */
+  .goal{
+    background:var(--bg-panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 26px;margin-bottom:22px;
+  }
+  .goal-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:18px;}
+  .goal-target{display:flex;align-items:baseline;gap:10px;}
+  .goal-target .num{font-family:'Noto Serif Lao',serif;font-weight:700;font-size:32px;color:var(--crust);}
+  .goal-target .lbl{color:var(--sugar-dim);font-size:14px;}
+  .goal-sub{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--sugar-dim);text-align:right;}
+  .bar-track{width:100%;height:22px;background:var(--bg-panel-2);border-radius:999px;overflow:hidden;border:1px solid var(--line);position:relative;}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--clay),var(--crust));border-radius:999px;}
+  .bar-caption{display:flex;justify-content:space-between;margin-top:10px;font-size:13.5px;color:var(--sugar-dim);}
+  .bar-caption b{color:var(--sugar);}
+
+  /* ---------- metrics grid ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:28px;}
+  .metric{
+    background:var(--bg-panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px;
+  }
+  .metric .m-label{font-size:12.5px;color:var(--sugar-dim);margin-bottom:8px;}
+  .metric .m-value{font-family:'Noto Serif Lao',serif;font-weight:700;font-size:22px;color:var(--sugar);}
+  .metric .m-sub{font-size:12px;color:var(--sugar-dim);margin-top:6px;font-family:'JetBrains Mono',monospace;}
+  .metric.accent .m-value{color:var(--crust);}
+  .metric.warn .m-value{color:var(--clay);}
+
+  /* ---------- section shell ---------- */
+  .panel{background:var(--bg-panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;}
+  .panel h2{font-family:'Noto Serif Lao',serif;font-size:18px;margin:0 0 4px;color:var(--sugar);}
+  .panel .sub{font-size:13px;color:var(--sugar-dim);margin-bottom:20px;}
+
+  /* ---------- daily chart ---------- */
+  .chart{display:flex;align-items:flex-end;gap:10px;height:200px;padding:0 4px;}
+  .col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;position:relative;}
+  .col .target-line{position:absolute;left:-5px;right:-5px;top:0;border-top:1.5px dashed var(--sugar-dim);}
+  .col .value-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--sugar-dim);margin-bottom:6px;}
+  .col .bar{width:100%;max-width:34px;border-radius:5px 5px 3px 3px;background:var(--bg-panel-2);position:relative;transition:filter .15s;}
+  .col .bar.zero{height:4px !important;background:var(--bg-panel-2);}
+  .col .bar.low{background:linear-gradient(180deg,var(--clay),#8f3a22);}
+  .col:hover .bar{filter:brightness(1.18);}
+  .col .star{position:absolute;top:-18px;font-size:13px;}
+  .col .day-lbl{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--sugar-dim);margin-top:8px;}
+  .chart-legend{display:flex;gap:18px;font-size:12px;color:var(--sugar-dim);margin-top:14px;flex-wrap:wrap;}
+  .chart-legend span{display:inline-flex;align-items:center;gap:6px;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+  /* ---------- hourly chart ---------- */
+  .hchart{display:flex;align-items:flex-end;gap:8px;height:130px;}
+  .hcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .hcol .hbar{width:100%;max-width:26px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--crust),var(--crust-dim));}
+  .hcol .hbar.zero{background:var(--bg-panel-2);height:3px !important;}
+  .hcol .hbar.prime{background:linear-gradient(180deg,#f2c168,var(--crust));}
+  .hcol .h-lbl{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--sugar-dim);margin-top:6px;}
+  .prime-badge{
+    display:inline-block;margin-top:16px;background:rgba(227,162,60,.12);border:1px solid var(--crust-dim);
+    color:var(--crust);font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:6px 12px;border-radius:8px;
+  }
+
+  /* ---------- gap summary ---------- */
+  .gap-list{list-style:none;margin:0;padding:0;}
+  .gap-list li{
+    padding:10px 0 10px 26px;position:relative;font-size:14.5px;color:var(--sugar-dim);
+    border-bottom:1px dotted var(--line);
+  }
+  .gap-list li:last-child{border-bottom:none;}
+  .gap-list li::before{content:"→";position:absolute;left:0;color:var(--clay);font-weight:700;}
+  .gap-list li b{color:var(--sugar);font-weight:600;}
+
+  /* ---------- table ---------- */
+  table{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:13px;}
+  thead th{
+    text-align:left;font-weight:600;color:var(--crust);font-size:11.5px;letter-spacing:.05em;
+    text-transform:uppercase;padding:0 10px 10px;border-bottom:1px solid var(--line);
+  }
+  tbody td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--sugar-dim);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover td{background:rgba(227,162,60,.05);color:var(--sugar);}
+  td.num, th.num{text-align:right;}
+  td.sets-cell{color:var(--crust);font-weight:600;}
+  .table-scroll{overflow-x:auto;}
+  .table-note{margin-top:14px;font-size:12.5px;color:var(--sugar-dim);}
+
+  /* ---------- daily result mini progress + badges ---------- */
+  .mini-track{width:120px;height:10px;background:var(--bg-panel-2);border-radius:999px;overflow:hidden;border:1px solid var(--line);}
+  .mini-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--clay),#8f3a22);}
+  .mini-fill.zero{background:transparent;}
+  .status-badge{
+    display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;padding:3px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .status-badge.zero{background:rgba(184,164,143,.12);color:var(--sugar-dim);border:1px solid var(--line);}
+  .status-badge.low{background:rgba(193,80,46,.14);color:var(--clay);border:1px solid var(--clay-dim);}
+  .status-badge.best{background:rgba(227,162,60,.16);color:var(--crust);border:1px solid var(--crust-dim);}
+
+  /* ---------- ok panel ---------- */
+  .ok-panel{
+    display:flex;align-items:center;gap:12px;
+    background:rgba(127,166,98,.1);border:1px solid #4d6b3c;border-radius:var(--radius);
+    padding:16px 20px;margin-bottom:22px;font-size:14px;color:var(--sugar-dim);
+  }
+  .ok-panel .ok-icon{font-size:20px;}
+  .ok-panel b{color:var(--olive);}
+
+  /* ---------- footer stats ---------- */
+  .footer-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .fstat{background:var(--bg-panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center;}
+  .fstat .f-val{font-family:'Noto Serif Lao',serif;font-weight:700;font-size:19px;color:var(--sugar);}
+  .fstat .f-lbl{font-size:12px;color:var(--sugar-dim);margin-top:4px;}
+
+  @media (max-width:760px){
+    .metrics{grid-template-columns:repeat(2,1fr);}
+    .footer-stats{grid-template-columns:repeat(2,1fr);}
+    .goal-top{flex-direction:column;align-items:flex-start;}
+    .goal-sub{text-align:left;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">🍤 ຊຸດຜັດໄທກຸ້ງ + ນ້ຳກະຈຽບ</div>
+    <h1>Dashboard ຍອດຂາຍ ຜັດໄທກຸ້ງ ແຖມ ນ້ຳກະຈຽບ</h1>
+    <div class="meta-line">
+      <span><b>ຮ້ານກ້ວຍຕ໋ຽວໄຂ່ຍ້ອນຍຸກ</b> @ Friendship Mall</span>
+      <span>·</span>
+      <span>ກ.ລ. 2026</span>
+    </div>
+    <div class="date-range">1–10 ກ.ລ. 2026</div>
+  </header>
+
+  <div class="receipt">
+    <div class="receipt-title">🧾 ຜັດໄທກຸ້ງ + ນ້ຳກະຈຽບ (ຊຸດ)</div>
+    <div class="receipt-row"><span>ຊຸດ: ຜັດໄທກຸ້ງ + ນ້ຳກະຈຽບ × 1 ຊຸດ</span><span>—</span></div>
+    <div class="receipt-row"><span>ລາຄາ/ຊຸດ</span><span>₭62,000</span></div>
+    <div class="receipt-flag">🎯 ເປົ້າ 15 ເຊັດ/ວັນ · 10 ວັນ = ເປົ້າລວມ 150 ເຊັດ (₭9,300,000)</div>
+  </div>
+
+  <div class="goal">
+    <div class="goal-top">
+      <div class="goal-target">
+        <span class="num">5 / 150</span>
+        <span class="lbl">ເຊັດ ທຽບກັບເປົ້າ 10 ວັນ</span>
+      </div>
+      <div class="goal-sub">ຜົນໄດ້ຮັບ 3.3% · ຂາດຈາກເປົ້າ 145 ເຊັດ</div>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:3.3%"></div></div>
+    <div class="bar-caption"><span>0</span><b>3.3% ຮອດເປົ້າ</b><span>150 ເຊັດ</span></div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric accent">
+      <div class="m-label">ຂາຍໄດ້ທັງໝົດ</div>
+      <div class="m-value">5 ເຊັດ</div>
+      <div class="m-sub">ເປົ້າ 150 ເຊັດ (10 ວັນ)</div>
+    </div>
+    <div class="metric">
+      <div class="m-label">ຍອດຮັບຈິງ</div>
+      <div class="m-value">₭310,000</div>
+      <div class="m-sub">ເປົ້າ ₭9,300,000</div>
+    </div>
+    <div class="metric warn">
+      <div class="m-label">ຂາດຈາກເປົ້າ</div>
+      <div class="m-value">145 ເຊັດ</div>
+      <div class="m-sub">₭8,990,000 ທີ່ຂາດ</div>
+    </div>
+    <div class="metric">
+      <div class="m-label">ຈຳນວນບິນ</div>
+      <div class="m-value">4 ບິນ</div>
+      <div class="m-sub">₭62,000/ຊຸດ ຄົງທີ່</div>
+    </div>
+    <div class="metric">
+      <div class="m-label">ສະເລ່ຍ/ວັນ</div>
+      <div class="m-value">0.5 ເຊັດ</div>
+      <div class="m-sub">ເປົ້າ 15 ເຊັດ/ວັນ</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>ຍອດຂາຍ ລາຍວັນ vs ເປົ້າ 15 ເຊັດ</h2>
+    <div class="sub">ສີແດງ = ຕ່ຳກວ່າເປົ້າ · ຂີດປະ = ເປົ້າ 15 ເຊັດ · ⭐ = ວັນຂາຍດີສຸດ</div>
+    <div class="chart" id="dailyChart"></div>
+    <div class="chart-legend">
+      <span><span class="dot" style="background:var(--bg-panel-2)"></span>0 ເຊັດ</span>
+      <span><span class="dot" style="background:var(--clay)"></span>ຕ່ຳກວ່າ 50% ຂອງເປົ້າ</span>
+      <span><span class="dot" style="background:var(--sugar-dim)"></span>ເສັ້ນເປົ້າ 15 ເຊັດ</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>ຊ່ວງເວລາ Prime</h2>
+    <div class="sub">ຈຳນວນເຊັດ ແຕ່ລະຊົ່ວໂມງ (ຈາກທຸກລາຍການ) — ຂໍ້ມູນມີພຽງ 4 ບິນ ຕະຫລອດ 10 ວັນ</div>
+    <div class="hchart" id="hourlyChart"></div>
+    <div class="prime-badge">⏰ Prime time 12:00 · 2/5 ເຊັດ (40%) — ຂໍ້ມູນຍັງນ້ອຍ ຄວນເກັບເພີ່ມກ່ອນສະຫລຸບແທ້ຈິງ</div>
+  </div>
+
+  <div class="panel">
+    <h2>ຜົນລາຍວັນ vs ເປົ້າ 15 ເຊັດ</h2>
+    <div class="sub">Active 2 ວັນ · Zero 8 ວັນ · ສູງສຸດ: 3 ເຊັດ (05 ກ.ລ. = 20%)</div>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>ວັນທີ</th><th class="num">ເຊັດ</th><th class="num">% ຂອງເປົ້າ</th><th>ຄວາມຄືບໜ້າ</th><th>ສະຖານະ</th>
+        </tr>
+      </thead>
+      <tbody id="dailyResultBody"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>📊 ສະຫຼຸບ Gap</h2>
+    <ul class="gap-list">
+      <li>ບໍ່ມີວັນໃດຮອດເປົ້າ 15 ເຊັດ ເລີຍ ຕະຫລອດ 10 ວັນ</li>
+      <li>ວັນຂາຍດີສຸດ: <b>05 ກ.ລ. (3 ເຊັດ = 20% ຂອງເປົ້າ, ຈາກ 3 ບິນ)</b></li>
+      <li>ວັນ 09 ກ.ລ. ຂາຍໄດ້ <b>2 ເຊັດ ຈາກ 1 ບິນ</b> (13.3% ຂອງເປົ້າ)</li>
+      <li><b>8 ໃນ 10 ວັນ</b> ບໍ່ໄດ້ຂາຍເລີຍ (80% Zero day)</li>
+      <li>ຕ້ອງເພີ່ມອີກ <b>~14.5 ເຊັດ/ວັນ</b> ຈຶ່ງຈະຮອດເປົ້າ 15 ເຊັດ/ວັນ</li>
+    </ul>
+  </div>
+
+  <div class="ok-panel">
+    <span class="ok-icon">ℹ️</span>
+    <span><b>ໝາຍເຫດ</b> — ຂໍ້ມູນຊຸດນີ້ບໍ່ມີການບັນທຶກສ່ວນລົດແຍກ (ລາຄາຊຸດຄົງທີ່ ₭62,000/ຊຸດ ທຸກບິນ)</span>
+  </div>
+
+  <div class="panel">
+    <h2>⬜ ວັນທີ່ຂາຍໄດ້ 0 ເຊັດ</h2>
+    <div class="sub"><b>01, 02, 03, 04, 06, 07, 08, 10 ກ.ລ.</b> (8 ວັນ)</div>
+    <div>ຄວນວິເຄາະວ່າ stock ໝົດ, ວັດຖຸດິບໜ້ອຍ ຫຼື ລູກຄ້າບໍ່ຮັບຮູ້ຊຸດເມນູນີ້ — 8 ວັນ ຈາກ 10 ວັນ ບໍ່ມີການຂາຍຊຸດນີ້ເລີຍ</div>
+  </div>
+
+  <div class="panel">
+    <h2>ລາຍການທຸລະກຳ</h2>
+    <div class="sub">4 ບິນ · 5 ເຊັດ · ₭310,000 ຮັບຈິງ</div>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>ວັນທີ</th><th>ເວລາ</th><th class="num">ຈຳນວນ</th>
+          <th class="num">ລາຄາ/ຫນ່ວຍ</th><th class="num">ລວມ</th>
+          <th>Invoice No.</th>
+        </tr>
+      </thead>
+      <tbody id="txBody"></tbody>
+    </table>
+    </div>
+    <div class="table-note">ວັນທີ່ບໍ່ມີລາຍການ (01–04, 06–08, 10 ກ.ລ.) ບໍ່ສະແດງ ເພາະບໍ່ມີການຂາຍຊຸດນີ້</div>
+  </div>
+
+  <div class="footer-stats">
+    <div class="fstat"><div class="f-val">05 ກ.ລ.</div><div class="f-lbl">ວັນຂາຍດີສຸດ (3 ເຊັດ)</div></div>
+    <div class="fstat"><div class="f-val">12:00</div><div class="f-lbl">Prime time</div></div>
+    <div class="fstat"><div class="f-val">80%</div><div class="f-lbl">Zero day rate (8/10 ວັນ)</div></div>
+    <div class="fstat"><div class="f-val">3.3%</div><div class="f-lbl">Achievement</div></div>
+  </div>
+
+</div>
+
+<script>
+  // ---- daily data: [day, sets] ----
+  const daily = [
+    [1,0],[2,0],[3,0],[4,0],[5,3],[6,0],[7,0],[8,0],[9,2],[10,0]
+  ];
+  const target = 15;
+  const dailyEl = document.getElementById('dailyChart');
+  daily.forEach(([day,sets])=>{
+    const pct = Math.max(sets/target*100, sets>0?4:0);
+    const col = document.createElement('div');
+    col.className='col';
+    const isBest = sets===3;
+    col.innerHTML = `
+      <div class="target-line" style="top:0"></div>
+      <div class="value-tag">${sets}</div>
+      <div class="bar ${sets===0?'zero':'low'}" style="height:${pct}%">
+        ${isBest?'<span class="star">⭐</span>':''}
+      </div>
+      <div class="day-lbl">${String(day).padStart(2,'0')}</div>
+    `;
+    dailyEl.appendChild(col);
+  });
+
+  // ---- hourly data: [hour, sets] ----
+  const hourly = [
+    [8,0],[9,0],[10,0],[11,0],[12,2],[13,1],[14,1],[15,0],[16,0],[17,0],[18,1],[19,0]
+  ];
+  const hMax = 2;
+  const hourlyEl = document.getElementById('hourlyChart');
+  const primeHours = [12];
+  hourly.forEach(([h,v])=>{
+    const pct = Math.max(v/hMax*100, v>0?6:0);
+    const col = document.createElement('div');
+    col.className='hcol';
+    const cls = v===0 ? 'zero' : (primeHours.includes(h) ? 'prime' : '');
+    col.innerHTML = `
+      <div class="hbar ${cls}" style="height:${pct}%"></div>
+      <div class="h-lbl">${h}h</div>
+    `;
+    hourlyEl.appendChild(col);
+  });
+
+  // ---- daily results vs target table ----
+  const dailyResultBody = document.getElementById('dailyResultBody');
+  daily.forEach(([day,sets])=>{
+    const pct = Math.round(sets/target*100 * 10) / 10;
+    const isBest = sets===3;
+    const tr = document.createElement('tr');
+    let badge;
+    if(sets===0){
+      badge = `<span class="status-badge zero">◦ Zero ວັນ</span>`;
+    } else if(isBest){
+      badge = `<span class="status-badge best">⭐ ສູງສຸດ</span>`;
+    } else {
+      badge = `<span class="status-badge low">▼ ຕ່ຳກວ່າເປົ້າ</span>`;
+    }
+    tr.innerHTML = `
+      <td>${String(day).padStart(2,'0')} ກ.ລ.</td>
+      <td class="num sets-cell">${sets}</td>
+      <td class="num">${pct}%</td>
+      <td><div class="mini-track"><div class="mini-fill ${sets===0?'zero':''}" style="width:${pct}%"></div></div></td>
+      <td>${badge}</td>
+    `;
+    dailyResultBody.appendChild(tr);
+  });
+
+  // ---- transactions: [date, time, qty, unitPrice, total, invoice] ----
+  const tx = [
+    ['05/07','13:51',1,62000,62000,'S-260705218313'],
+    ['05/07','14:30',1,62000,62000,'S-260705218330'],
+    ['05/07','18:25',1,62000,62000,'S-260705218405'],
+    ['09/07','12:52',2,62000,124000,'S-260709218718'],
+  ];
+  const fmt = n => '₭' + n.toLocaleString('en-US');
+  const body = document.getElementById('txBody');
+  tx.forEach(row=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${row[0]}</td><td>${row[1]}</td>
+      <td class="num sets-cell">${row[2]}</td>
+      <td class="num">${fmt(row[3])}</td>
+      <td class="num">${fmt(row[4])}</td>
+      <td>${row[5]}</td>
+    `;
+    body.appendChild(tr);
+  });
+</script>
+</body>
+</html>
